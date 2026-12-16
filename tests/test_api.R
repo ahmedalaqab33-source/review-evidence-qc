@@ -14,3 +14,19 @@ b <- validate_extraction(x,c("S1","S2"),TRUE)
 stopifnot(identical(a,b),identical(x,before),nrow(a)==1L,
           identical(a$issue,"Events exceed denominator"),a$row==3L)
 cat("API input, empty-frame, determinism, non-mutation and denominator boundary tests passed.\n")
+
+# Level indices can turn 9 > 8 into 1 == 1, or reverse a valid comparison.
+labels <- data.frame(Study_ID=c("a","b","c"), Intervention_N=c("8","12","NR"),
+                     Intervention_Events=c("9","8","1"), CI_Lower=c("3","0","1"),
+                     CI_Upper=c("2","1","3"), stringsAsFactors=FALSE)
+encoded <- data.frame(lapply(labels, factor))
+encoded$CI_Lower <- ordered(labels$CI_Lower)
+saved <- encoded
+expected <- validate_extraction(labels, labels$Study_ID)
+actual <- validate_extraction(encoded, factor(labels$Study_ID))
+stopifnot(identical(actual, expected), identical(saved, encoded),
+          nrow(actual)==2L, all(actual$row==2L),
+          setequal(actual$issue, c("Events exceed denominator","Reversed confidence interval")))
+single <- data.frame(Study_ID="z", Intervention_N=factor("8"), Intervention_Events=factor("9"))
+stopifnot(identical(validate_extraction(single)$issue,"Events exceed denominator"))
+cat("Factor labels, ordered intervals and non-mutation checks passed.\n")

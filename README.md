@@ -19,6 +19,10 @@ Rscript --vanilla examples/synthetic_qc.R
 
 Example output is one finding: invented row 3 has 9 events for 8 participants. All examples are invented. No study results are reproduced.
 
+## Factor input in the public API
+
+Use `validate_extraction()` for imported data frames. Version 0.1.1 reads factor and ordered-factor labels before checking counts and intervals. In version 0.1.0, the numeric level codes could hide a count error. For example, 9 events in a group of 8 now produce one error even if both columns are factors. The input stays unchanged. Direct callers of the preserved `qc_table()` should supply character or numeric columns.
+
 ## Validation and limitations
 The original synthetic regression script and the added API tests cover positive and negative examples, missingness, duplicate identities, event boundaries, risk-of-bias concordance, manifest/schema and PRISMA arithmetic, deterministic behavior and input preservation. Synthetic software tests establish only the tested mechanics. They do not establish extraction correctness, clinical validity, complete schema coverage, all R-version compatibility or the validity of the source review. See docs/VALIDATION.md.
 
@@ -26,4 +30,4 @@ The original synthetic regression script and the added API tests cover positive 
 No participant records, manuscript text, extraction sheets, source-paper PDFs, questionnaire instruments, model coefficients or clinical datasets are distributed. No scientific workflow was rerun. This code-only package is released under MIT with confirmed redistribution authority and applicable institutional/coauthor clearance. It remains development-stage research software. The parent manuscript workflow and all source data remain outside this release.
 
 ## Authorship and citation
-Maintained by Ahmed Alaqab, who confirmed authority to redistribute the included original code and satisfaction of applicable contributor/institutional permissions. SOURCE_PROVENANCE.json records original hashes. New R/api.R, API tests and synthetic example were prepared in this execution. Use CITATION.cff for software citation. Version 0.1.0 identifies this bounded code-only release; it does not identify a validated manuscript analysis.
+Maintained by Ahmed Alaqab, who confirmed authority to redistribute the included original code and satisfaction of applicable contributor/institutional permissions. SOURCE_PROVENANCE.json records original hashes. The factor handling and regression tests in 0.1.1 were implemented with OpenAI Codex. Original research functions retain their recorded hashes. Cite the software with CITATION.cff and the exact commit.

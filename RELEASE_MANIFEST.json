@@ -1,18 +1,8 @@
 {
-  "status": "CLEARED_CODE_ONLY_RELEASE",
-  "version": "0.1.0",
+  "status": "SYNTHETIC_REGRESSION_TESTED",
+  "version": "0.1.1",
   "license": "MIT",
   "repository": "https://github.com/ahmedalaqab33-source/review-evidence-qc",
-  "gates": {
-    "G1": "PASS",
-    "G2": "PASS",
-    "G3": "PASS",
-    "G4": "PASS",
-    "G5": "PASS",
-    "G6": "PASS",
-    "G7": "PASS",
-    "G8": "PASS"
-  },
   "files": [
     {
       "path": ".gitattributes",
@@ -26,7 +16,7 @@
     },
     {
       "path": "CITATION.cff",
-      "sha256": "675c4dd73ba27b4084dc18617d1db488800c61b3eab7a74144691ba2e457d51d",
+      "sha256": "817058a88e679726caeb200031e1b838e2b97110022aeeb3bf83bb87f6a1ef4b",
       "bytes": 347
     },
     {
@@ -36,13 +26,13 @@
     },
     {
       "path": "docs/RELEASE_STATUS.md",
-      "sha256": "30a0347c6f2320ba26796d2e86500c40c05e9c6175bb82b5b1a19f4cdfb4df8a",
-      "bytes": 941
+      "sha256": "afc2bf6b7eaad48d600efad98f2a84127b94a9ec3f16121e0844e8959de3266b",
+      "bytes": 1134
     },
     {
       "path": "docs/VALIDATION.md",
-      "sha256": "2e34b3af4f314a8392153f868ee7a61dcde873bc9dd8c28d873d22307ff4492b",
-      "bytes": 719
+      "sha256": "abf5ec2879bcfa3144c0ff663cc6174cec92dbbb4c9bc64c414173f5ff2add8d",
+      "bytes": 1040
     },
     {
       "path": "environment.json",
@@ -61,8 +51,8 @@
     },
     {
       "path": "R/api.R",
-      "sha256": "32083fd2c649a9a09da04c6914f88eabe99931718cb47a3cccfaaea30b670fb3",
-      "bytes": 579
+      "sha256": "38eff9630e13af87da62a034715adde1a15fb19088e7a47e840059ccd4dc0cb6",
+      "bytes": 913
     },
     {
       "path": "R/qc.R",
@@ -76,8 +66,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "750921d7c7658b9ab7c941328158d2c33338b4879d8fb48b05d945d25a13e377",
-      "bytes": 3255
+      "sha256": "e11a1e8da15948de27eab497d5fa1efff46039dec196199c2fba059506955e8d",
+      "bytes": 3687
     },
     {
       "path": "SOURCE_PROVENANCE.json",
@@ -86,8 +76,8 @@
     },
     {
       "path": "tests/test_api.R",
-      "sha256": "855a544b0160fa08690428e0238f33c7de5bbb9c2a0b960b34a61f39370e09b0",
-      "bytes": 971
+      "sha256": "fae826ec557c40b931fa1e0d6ae9ebe521d1ac1a4299f4af6d2baf7d20fcf332",
+      "bytes": 1973
     },
     {
       "path": "tests/test_qc.R",
@@ -95,5 +85,16 @@
       "bytes": 3301
     }
   ],
-  "manifest_scope": "All payload files except this self-referential manifest; exact manifest hash recorded in external publication receipt."
+  "manifest_scope": "All payload files except this self-referential manifest; exact manifest hash recorded in external publication receipt.",
+  "historical_gates_version": "0.1.0",
+  "historical_gates": {
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "PASS",
+    "G6": "PASS",
+    "G7": "PASS",
+    "G8": "PASS"
+  }
 }

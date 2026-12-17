@@ -83,6 +83,11 @@
       "path": "tests/test_qc.R",
       "sha256": "7828255f3bb94f3bc7a53814cb75ef9bc28a7a165222261e5014bb4f4005e55e",
       "bytes": 3301
+    },
+    {
+      "path": ".github/workflows/verification.yml",
+      "bytes": 1489,
+      "sha256": "30d58be2f443ba1f66ca5261a2f73f15992989e65e720c7096a90a1d7e4d434c"
     }
   ],
   "manifest_scope": "All payload files except this self-referential manifest; exact manifest hash recorded in external publication receipt.",

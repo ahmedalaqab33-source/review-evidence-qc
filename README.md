@@ -31,3 +31,26 @@ No participant records, manuscript text, extraction sheets, source-paper PDFs, q
 
 ## Authorship and citation
 Maintained by Ahmed Alaqab, who confirmed authority to redistribute the included original code and satisfaction of applicable contributor/institutional permissions. SOURCE_PROVENANCE.json records original hashes. The factor handling and regression tests in 0.1.1 were implemented with OpenAI Codex. Original research functions retain their recorded hashes. Cite the software with CITATION.cff and the exact commit.
+
+## Interpret a flagged extraction row
+
+Keep the original row and check the recorded study arm, measure and scale against the source. For an interval flag, first determine whether all three values are expressed on the same scale. For a denominator flag, confirm that the event count and total describe the same arm and time point. Record the source location and decision separately. A clean rerun establishes internal consistency only.
+
+### Verify the downloaded files
+
+In a fresh checkout, run this optional Python 3.9+ check from the repository root using the standard library. It compares listed files byte for byte, including line endings. It cannot authenticate the manifest itself or detect extra files. Compare the commit with the intended revision independently.
+
+~~~python
+from pathlib import Path
+import hashlib, json
+
+files = json.loads(Path("RELEASE_MANIFEST.json").read_text(encoding="utf-8"))["files"]
+for item in files:
+    path = Path(item["path"])
+    if path.is_absolute() or ".." in path.parts or not path.is_file():
+        raise SystemExit(f"Check path: {path}")
+    data = path.read_bytes()
+    if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
+        raise SystemExit(f"Content differs: {path}")
+print(f"Matched {len(files)} listed files")
+~~~
